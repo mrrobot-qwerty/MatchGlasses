@@ -1,0 +1,353 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1. Tipo y Línea Estética — MatchGlasses</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="43f498b01a3b643f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#C6A76B',
+        'success': '#2E6B4E',
+        'on-success': '#FFFFFF',
+        'success-container': '#D8F0E2',
+        'on-success-container': '#14402B',
+        'warning': '#A66A00',
+        'on-warning': '#060606',
+        'warning-container': '#FFE8C2',
+        'on-warning-container': '#5C3800',
+        'light-primary': '#71551C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#8C6D32',
+        'light-on-primary-container': '#FFF7EF',
+        'light-secondary': '#6C5C42',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F6E0BE',
+        'light-on-secondary-container': '#4A3C26',
+        'light-tertiary': '#425A80',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D5E3FF',
+        'light-on-tertiary-container': '#163154',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F3',
+        'light-on-background': '#1E1B16',
+        'light-surface': '#FFF8F3',
+        'light-surface-dim': '#E1D9D1',
+        'light-surface-bright': '#FFF8F3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FBF2EA',
+        'light-surface-container': '#F5EDE4',
+        'light-surface-container-high': '#EFE7DF',
+        'light-surface-container-highest': '#E9E1D9',
+        'light-on-surface': '#1E1B16',
+        'light-surface-variant': '#EEE1D0',
+        'light-on-surface-variant': '#4E4639',
+        'light-outline': '#7F7668',
+        'light-outline-variant': '#D1C5B5',
+        'light-inverse-surface': '#34302B',
+        'light-inverse-on-surface': '#F8EFE7',
+        'light-inverse-primary': '#E7C17D',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#E7C17D',
+        'dark-on-primary': '#412D00',
+        'dark-primary-container': '#8C6D32',
+        'dark-on-primary-container': '#FFF7EF',
+        'dark-secondary': '#D9C4A3',
+        'dark-on-secondary': '#3B2E18',
+        'dark-secondary-container': '#53452C',
+        'dark-on-secondary-container': '#F6E0BE',
+        'dark-tertiary': '#AFC8F3',
+        'dark-on-tertiary': '#163154',
+        'dark-tertiary-container': '#2F476C',
+        'dark-on-tertiary-container': '#D5E3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#16130E',
+        'dark-on-background': '#E9E1D9',
+        'dark-surface': '#16130E',
+        'dark-surface-dim': '#16130E',
+        'dark-surface-bright': '#3D3933',
+        'dark-surface-container-lowest': '#110E09',
+        'dark-surface-container-low': '#1E1B16',
+        'dark-surface-container': '#221F1A',
+        'dark-surface-container-high': '#2D2924',
+        'dark-surface-container-highest': '#38342F',
+        'dark-on-surface': '#E9E1D9',
+        'dark-surface-variant': '#4E4639',
+        'dark-on-surface-variant': '#D1C5B5',
+        'dark-outline': '#9A8F80',
+        'dark-outline-variant': '#4E4639',
+        'dark-inverse-surface': '#E9E1D9',
+        'dark-inverse-on-surface': '#34302B',
+        'dark-inverse-primary': '#775A20',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&amp;family=Raleway:wght@400;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto flex flex-col justify-between bg-light-surface">
+    <!-- Top App Header -->
+    <header class="px-page-margin pt-4 pb-3 flex items-center justify-between border-b border-light-outline-variant bg-light-surface sticky top-0 z-20">
+      <div class="flex items-center gap-2.5">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBBhM3VzNVomEVJcu5eNBZIwwYbe50HqSvcHBq74jXfFFjcCfJckRkhv1Pal_qtGq5iwBU5GQLxR7HnKB4MplrVASDMTm8pfuFcLT57I9smxBSWRJ_FJPZM9gGaJlen9iQmwaxY7SJkHJI24mmK2kzn64E5xAfky0ZpSTFdp6HLk_DPTOZ8cKusQ9UU53Rl2b89vEcGAuKqNVPdFh-hse-OvkC4C8WGsJkpb9xMTXJ4jidXPzes4e1snZM" alt="Logo MatchGlasses" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant" data-stitch-original-src="e4a283b76418e599===../../uploads/image-bff3b6.png">
+        <div class="flex flex-col">
+          <span class="font-title text-title-sm text-light-on-surface leading-none" data-design-text-token="title-sm">MatchGlasses</span>
+          <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Paso 1 de 6 · Estética</span>
+        </div>
+      </div>
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Menú" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-5 flex flex-col gap-6 pb-28">
+      <!-- Progress Bar -->
+      <div class="w-full h-1.5 rounded-full bg-light-surface-container-high overflow-hidden" aria-label="Progreso paso 1 de 6">
+        <div class="w-1/6 h-full rounded-full bg-light-primary"></div>
+      </div>
+
+      <!-- Section 1: Tipo de gafas -->
+      <section class="flex flex-col gap-3">
+        <div class="flex flex-col gap-1">
+          <h1 class="font-headline text-headline-lg-mobile text-light-on-surface text-balance" data-design-text-token="headline-lg-mobile">¿Qué buscas hoy?</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Elige el tipo de gafas para iniciar tu asesoría de imagen.</p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 items-stretch" data-group="tipo">
+          <button type="button" data-option="sol" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="option-card h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-3 flex flex-col items-center justify-center text-center gap-2 hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-headline-md text-light-on-surface" aria-hidden="true">wb_sunny</span>
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Gafas de Sol</span>
+          </button>
+
+          <button type="button" data-option="formula" data-selected="true" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="option-card h-full rounded-lg bg-light-secondary-container border-2 border-light-primary p-3 flex flex-col items-center justify-center text-center gap-2 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-headline-md text-light-on-secondary-container" aria-hidden="true">eyeglasses</span>
+            <span class="font-title text-title-sm text-light-on-secondary-container" data-design-text-token="title-sm">Gafas de Fórmula</span>
+          </button>
+
+          <button type="button" data-option="descanso" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="option-card h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-3 flex flex-col items-center justify-center text-center gap-2 hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-headline-md text-light-on-surface" aria-hidden="true">visibility</span>
+            <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Filtro Luz Azul</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Section 2: Línea de Estilo -->
+      <section class="flex flex-col gap-3">
+        <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Línea de Estilo</h2>
+        <div class="grid grid-cols-3 gap-3 items-stretch" data-group="linea">
+          <button type="button" data-option="femenina" data-selected="true" class="option-card h-full rounded-lg bg-light-secondary-container border-2 border-light-primary p-3 flex flex-col items-center justify-center text-center gap-1.5 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-headline-sm text-light-on-secondary-container" aria-hidden="true">female</span>
+            <span class="font-label text-label-md text-light-on-secondary-container" data-design-text-token="label-md">Femenina</span>
+          </button>
+
+          <button type="button" data-option="masculina" class="option-card h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-3 flex flex-col items-center justify-center text-center gap-1.5 hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-headline-sm text-light-on-surface" aria-hidden="true">male</span>
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Masculina</span>
+          </button>
+
+          <button type="button" data-option="unisex" class="option-card h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-3 flex flex-col items-center justify-center text-center gap-1.5 hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-headline-sm text-light-on-surface" aria-hidden="true">transgender</span>
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Unisex</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Section 3: Preferencias -->
+      <section class="flex flex-col gap-3">
+        <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Preferencias</h2>
+        <div class="flex flex-wrap gap-2.5" data-group="estilo">
+          <button type="button" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" class="pref-chip inline-flex items-center justify-center px-4 py-2 rounded-full bg-light-secondary-container text-light-on-secondary-container border-2 border-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Clásico</span>
+          </button>
+          <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="pref-chip inline-flex items-center justify-center px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Moderno</span>
+          </button>
+          <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="pref-chip inline-flex items-center justify-center px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Minimalista</span>
+          </button>
+          <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="pref-chip inline-flex items-center justify-center px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Deportivo</span>
+          </button>
+          <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="pref-chip inline-flex items-center justify-center px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Llamativo</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Section 4: Tamaño preferido -->
+      <section class="flex flex-col gap-3">
+        <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Tamaño preferido</h2>
+        <div class="grid grid-cols-3 gap-2.5" data-group="tamano">
+          <button type="button" data-option="grandes" class="size-chip py-2.5 px-3 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Grandes</span>
+          </button>
+          <button type="button" data-option="medianas" data-selected="true" class="size-chip py-2.5 px-3 rounded-full bg-light-secondary-container text-light-on-secondary-container border-2 border-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Medianas</span>
+          </button>
+          <button type="button" data-option="pequenas" class="size-chip py-2.5 px-3 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Pequeñas</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Section 5: Cabello (largo/volumen y tono) -->
+      <section class="flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Cabello</h2>
+          <button type="button" data-option="ajustar-luego" class="hair-later-chip px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-high transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Ajustar luego</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-2.5">
+          <div class="grid grid-cols-3 gap-2" data-group="cabello-largo">
+            <button type="button" class="hair-len-chip py-2 px-2.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Corto</span>
+            </button>
+            <button type="button" class="hair-len-chip py-2 px-2.5 rounded-full bg-light-secondary-container text-light-on-secondary-container border-2 border-light-primary">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Medio · Volumen</span>
+            </button>
+            <button type="button" class="hair-len-chip py-2 px-2.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Largo</span>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap gap-2" data-group="cabello-tono">
+            <button type="button" class="hair-tone-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container border-2 border-light-primary">
+              <span class="w-3 h-3 rounded-full bg-light-primary border border-light-outline-variant"></span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Castaño cálido</span>
+            </button>
+            <button type="button" class="hair-tone-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant">
+              <span class="w-3 h-3 rounded-full bg-light-on-surface border border-light-outline-variant"></span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Negro</span>
+            </button>
+            <button type="button" class="hair-tone-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant">
+              <span class="w-3 h-3 rounded-full bg-accent border border-light-outline-variant"></span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Rubio / Cobrizo</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Sticky Bottom Action -->
+    <footer class="fixed bottom-0 left-0 right-0 max-w-md mx-auto px-page-margin py-4 bg-light-surface border-t border-light-outline-variant z-20">
+      <a href="../02-selector-metodo/SelectorMetodo.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Elegir método de análisis</span>
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    document.querySelectorAll('[data-group="tipo"] .option-card, [data-group="linea"] .option-card').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const group = btn.closest('[data-group]');
+        group.querySelectorAll('.option-card').forEach(b => {
+          b.className = 'option-card h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-3 flex flex-col items-center justify-center text-center gap-2 hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change';
+        });
+        btn.className = 'option-card h-full rounded-lg bg-light-secondary-container border-2 border-light-primary p-3 flex flex-col items-center justify-center text-center gap-2 transition-colors duration-state-change ease-state-change';
+      });
+    });
+
+    document.querySelectorAll('.pref-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const pressed = chip.getAttribute('aria-pressed') === 'true';
+        chip.setAttribute('aria-pressed', String(!pressed));
+        if (!pressed) {
+          chip.className = 'pref-chip inline-flex items-center justify-center px-4 py-2 rounded-full bg-light-secondary-container text-light-on-secondary-container border-2 border-light-primary transition-colors duration-state-change ease-state-change';
+        } else {
+          chip.className = 'pref-chip inline-flex items-center justify-center px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change';
+        }
+      });
+    });
+
+    document.querySelectorAll('.size-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const group = chip.closest('[data-group]');
+        group.querySelectorAll('.size-chip').forEach(c => {
+          c.className = 'size-chip py-2.5 px-3 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change';
+        });
+        chip.className = 'size-chip py-2.5 px-3 rounded-full bg-light-secondary-container text-light-on-secondary-container border-2 border-light-primary transition-colors duration-state-change ease-state-change';
+      });
+    });
+  </script>
+
+
+</body></html>

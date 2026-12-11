@@ -1,0 +1,245 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2. Selector de Método — MatchGlasses</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="43f498b01a3b643f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#C6A76B',
+        'success': '#2E6B4E',
+        'on-success': '#FFFFFF',
+        'success-container': '#D8F0E2',
+        'on-success-container': '#14402B',
+        'warning': '#A66A00',
+        'on-warning': '#060606',
+        'warning-container': '#FFE8C2',
+        'on-warning-container': '#5C3800',
+        'light-primary': '#71551C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#8C6D32',
+        'light-on-primary-container': '#FFF7EF',
+        'light-secondary': '#6C5C42',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F6E0BE',
+        'light-on-secondary-container': '#4A3C26',
+        'light-tertiary': '#425A80',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D5E3FF',
+        'light-on-tertiary-container': '#163154',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F3',
+        'light-on-background': '#1E1B16',
+        'light-surface': '#FFF8F3',
+        'light-surface-dim': '#E1D9D1',
+        'light-surface-bright': '#FFF8F3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FBF2EA',
+        'light-surface-container': '#F5EDE4',
+        'light-surface-container-high': '#EFE7DF',
+        'light-surface-container-highest': '#E9E1D9',
+        'light-on-surface': '#1E1B16',
+        'light-surface-variant': '#EEE1D0',
+        'light-on-surface-variant': '#4E4639',
+        'light-outline': '#7F7668',
+        'light-outline-variant': '#D1C5B5',
+        'light-inverse-surface': '#34302B',
+        'light-inverse-on-surface': '#F8EFE7',
+        'light-inverse-primary': '#E7C17D',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#E7C17D',
+        'dark-on-primary': '#412D00',
+        'dark-primary-container': '#8C6D32',
+        'dark-on-primary-container': '#FFF7EF',
+        'dark-secondary': '#D9C4A3',
+        'dark-on-secondary': '#3B2E18',
+        'dark-secondary-container': '#53452C',
+        'dark-on-secondary-container': '#F6E0BE',
+        'dark-tertiary': '#AFC8F3',
+        'dark-on-tertiary': '#163154',
+        'dark-tertiary-container': '#2F476C',
+        'dark-on-tertiary-container': '#D5E3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#16130E',
+        'dark-on-background': '#E9E1D9',
+        'dark-surface': '#16130E',
+        'dark-surface-dim': '#16130E',
+        'dark-surface-bright': '#3D3933',
+        'dark-surface-container-lowest': '#110E09',
+        'dark-surface-container-low': '#1E1B16',
+        'dark-surface-container': '#221F1A',
+        'dark-surface-container-high': '#2D2924',
+        'dark-surface-container-highest': '#38342F',
+        'dark-on-surface': '#E9E1D9',
+        'dark-surface-variant': '#4E4639',
+        'dark-on-surface-variant': '#D1C5B5',
+        'dark-outline': '#9A8F80',
+        'dark-outline-variant': '#4E4639',
+        'dark-inverse-surface': '#E9E1D9',
+        'dark-inverse-on-surface': '#34302B',
+        'dark-inverse-primary': '#775A20',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&amp;family=Raleway:wght@400;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto flex flex-col justify-between bg-light-surface">
+    <!-- Top Contextual Header -->
+    <header class="px-page-margin pt-4 pb-3 flex items-center justify-between border-b border-light-outline-variant bg-light-surface sticky top-0 z-20">
+      <a href="../01-tipo-linea-estetica/TipoYLineaEstetica.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Volver al paso 1" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+      <div class="flex items-center gap-2">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBBhM3VzNVomEVJcu5eNBZIwwYbe50HqSvcHBq74jXfFFjcCfJckRkhv1Pal_qtGq5iwBU5GQLxR7HnKB4MplrVASDMTm8pfuFcLT57I9smxBSWRJ_FJPZM9gGaJlen9iQmwaxY7SJkHJI24mmK2kzn64E5xAfky0ZpSTFdp6HLk_DPTOZ8cKusQ9UU53Rl2b89vEcGAuKqNVPdFh-hse-OvkC4C8WGsJkpb9xMTXJ4jidXPzes4e1snZM" alt="Logo MatchGlasses" class="w-7 h-7 rounded-full object-cover border border-light-outline-variant" data-stitch-original-src="e4a283b76418e599===../../uploads/image-bff3b6.png">
+        <div class="flex flex-col">
+          <span class="font-title text-title-sm text-light-on-surface leading-none" data-design-text-token="title-sm">Método de Análisis</span>
+          <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Paso 2 de 6 · Estética</span>
+        </div>
+      </div>
+      <div class="w-10"></div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-5 flex flex-col gap-5 pb-24">
+      <!-- Progress Bar -->
+      <div class="w-full h-1.5 rounded-full bg-light-surface-container-high overflow-hidden" aria-label="Progreso paso 2 de 6">
+        <div class="w-2/6 h-full rounded-full bg-light-primary"></div>
+      </div>
+
+      <section class="flex flex-col gap-1.5">
+        <h1 class="font-headline text-headline-lg-mobile text-light-on-surface text-balance" data-design-text-token="headline-lg-mobile">¿Cómo quieres hacer tu análisis estético?</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Elige la opción más cómoda para ti. Puedes cambiar de método en cualquier momento.</p>
+      </section>
+
+      <!-- 3 Differentiated Method Cards -->
+      <section class="flex flex-col gap-3" aria-label="Opciones de análisis estético">
+        <!-- Option A: Tomar foto -->
+        <a href="../02-captura-visagismo/CapturaYVisagismo.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-lg bg-light-secondary-container border-2 border-light-primary p-4 flex items-center gap-3.5 hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+          <div class="w-12 h-12 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">photo_camera</span>
+          </div>
+          <div class="flex-1 flex flex-col gap-0.5">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-title text-title-md text-light-on-secondary-container" data-design-text-token="title-md">Tomar foto</h2>
+              <span class="px-2 py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm" data-design-text-token="label-sm">Más rápido</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-secondary-container text-pretty" data-design-text-token="body-sm">Cámara en tiempo real con guía facial e iluminación.</p>
+          </div>
+          <span class="material-symbols-outlined text-title-lg text-light-primary shrink-0" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <!-- Option B: Subir foto -->
+        <a href="../02b-subir-foto/SubirFotoGaleria.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-4 flex items-center gap-3.5 hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+          <div class="w-12 h-12 rounded-full bg-light-surface-container text-light-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">photo_library</span>
+          </div>
+          <div class="flex-1 flex flex-col gap-0.5">
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Subir foto</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Elige una imagen de tu galería, encuadra y valida la luz.</p>
+          </div>
+          <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <!-- Option C: A partir de rasgos -->
+        <a href="../02c-analisis-rasgos/AnalisisPorRasgos.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-4 flex items-center gap-3.5 hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+          <div class="w-12 h-12 rounded-full bg-light-surface-container text-light-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">tune</span>
+          </div>
+          <div class="flex-1 flex flex-col gap-0.5">
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">A partir de rasgos</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Selecciona forma de rostro, puente nasal, cabello y tonos sin usar foto.</p>
+          </div>
+          <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+        </a>
+      </section>
+
+      <!-- Privacy Notice -->
+      <div class="rounded-lg bg-success-container text-on-success-container border border-success p-3.5 flex items-start gap-2.5">
+        <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">verified_user</span>
+        <div class="flex flex-col gap-0.5">
+          <span class="font-title text-title-sm" data-design-text-token="title-sm">Procesamiento local 100% privado</span>
+          <span class="font-body text-body-sm text-pretty" data-design-text-token="body-sm">Tus fotos no se suben a servidores externos y puedes cambiar de método en cualquier paso.</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>6. Prueba en Foto y Decisión — MatchGlasses</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="43f498b01a3b643f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#C6A76B',
+        'success': '#2E6B4E',
+        'on-success': '#FFFFFF',
+        'success-container': '#D8F0E2',
+        'on-success-container': '#14402B',
+        'warning': '#A66A00',
+        'on-warning': '#060606',
+        'warning-container': '#FFE8C2',
+        'on-warning-container': '#5C3800',
+        'light-primary': '#71551C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#8C6D32',
+        'light-on-primary-container': '#FFF7EF',
+        'light-secondary': '#6C5C42',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F6E0BE',
+        'light-on-secondary-container': '#4A3C26',
+        'light-tertiary': '#425A80',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D5E3FF',
+        'light-on-tertiary-container': '#163154',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F3',
+        'light-on-background': '#1E1B16',
+        'light-surface': '#FFF8F3',
+        'light-surface-dim': '#E1D9D1',
+        'light-surface-bright': '#FFF8F3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FBF2EA',
+        'light-surface-container': '#F5EDE4',
+        'light-surface-container-high': '#EFE7DF',
+        'light-surface-container-highest': '#E9E1D9',
+        'light-on-surface': '#1E1B16',
+        'light-surface-variant': '#EEE1D0',
+        'light-on-surface-variant': '#4E4639',
+        'light-outline': '#7F7668',
+        'light-outline-variant': '#D1C5B5',
+        'light-inverse-surface': '#34302B',
+        'light-inverse-on-surface': '#F8EFE7',
+        'light-inverse-primary': '#E7C17D',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#E7C17D',
+        'dark-on-primary': '#412D00',
+        'dark-primary-container': '#8C6D32',
+        'dark-on-primary-container': '#FFF7EF',
+        'dark-secondary': '#D9C4A3',
+        'dark-on-secondary': '#3B2E18',
+        'dark-secondary-container': '#53452C',
+        'dark-on-secondary-container': '#F6E0BE',
+        'dark-tertiary': '#AFC8F3',
+        'dark-on-tertiary': '#163154',
+        'dark-tertiary-container': '#2F476C',
+        'dark-on-tertiary-container': '#D5E3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#16130E',
+        'dark-on-background': '#E9E1D9',
+        'dark-surface': '#16130E',
+        'dark-surface-dim': '#16130E',
+        'dark-surface-bright': '#3D3933',
+        'dark-surface-container-lowest': '#110E09',
+        'dark-surface-container-low': '#1E1B16',
+        'dark-surface-container': '#221F1A',
+        'dark-surface-container-high': '#2D2924',
+        'dark-surface-container-highest': '#38342F',
+        'dark-on-surface': '#E9E1D9',
+        'dark-surface-variant': '#4E4639',
+        'dark-on-surface-variant': '#D1C5B5',
+        'dark-outline': '#9A8F80',
+        'dark-outline-variant': '#4E4639',
+        'dark-inverse-surface': '#E9E1D9',
+        'dark-inverse-on-surface': '#34302B',
+        'dark-inverse-primary': '#775A20',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&amp;family=Raleway:wght@400;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto flex flex-col justify-between bg-light-surface">
+    <!-- Top Header -->
+    <header class="px-page-margin pt-4 pb-3 flex items-center justify-between border-b border-light-outline-variant bg-light-surface sticky top-0 z-20">
+      <a href="../05-evaluacion-material/EvaluacionMaterial.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Volver a recomendaciones" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+      <div class="flex flex-col items-center">
+        <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Prueba en Foto y Decisión</span>
+        <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Paso 6 de 6 · Decisión</span>
+      </div>
+      <button id="fav-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Guardar en favoritos" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-4 flex flex-col gap-4 pb-28">
+      <!-- Progress Bar -->
+      <div class="w-full h-1.5 rounded-full bg-light-surface-container-high overflow-hidden" aria-label="Progreso paso 6 de 6">
+        <div class="w-full h-full rounded-full bg-light-primary"></div>
+      </div>
+
+      <!-- Mode Toggle: Foto vs Vista Referencia -->
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Carey Acetato Clásico</span>
+        <div class="inline-flex rounded-full bg-light-surface-container-lowest border border-light-outline-variant p-0.5">
+          <button type="button" id="view-photo" class="px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm" data-design-text-token="label-sm">Tu foto</button>
+          <button type="button" id="view-ref" class="px-3 py-1 rounded-full text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Referencia</button>
+        </div>
+      </div>
+
+      <!-- AR Try-On Viewport -->
+      <section class="relative rounded-xl overflow-hidden border border-light-outline-variant bg-light-surface-container-low">
+        <img id="tryon-img" src="https://lh3.googleusercontent.com/aida/ALJJyrAF7KvqAxCtyfg-2RXlEhc1-ToD0CsPmMuxcvwPu-rjrNuqrliq18OuJvRmIuuJi0fByAlA7p3_2OMg47UYeC3H67dPOSkFenFr9jF2WQrUH0bajJcmubDt-NQnL8_1H3kqtiO6Bz3ktYNtaqovH-2iI9dnE2MUDP_kr_NF8RXSgjmFrNfngLOXJvfLExb7TXo5zrK_DpkUGwJnveWgqvEgjdqPcT6yQ4unqzHG_x3k6h4Bcg2mix-Nqm0" alt="Probador virtual AR con montura Carey Acetato" class="w-full h-64 object-cover object-top" data-stitch-original-src="941b32ac116e0803===../../images/user_portrait_ar.jpg">
+
+        <!-- AR Badge -->
+        <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-dark-surface text-dark-on-surface border border-dark-outline-variant inline-flex items-center gap-1">
+          <span class="material-symbols-outlined text-body-md text-dark-primary" aria-hidden="true">view_in_ar</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">AR</span>
+        </div>
+
+        <!-- Size Comparison Toggle -->
+        <div class="absolute top-3 left-3 inline-flex rounded-full bg-light-surface-container-lowest border border-light-outline-variant p-0.5">
+          <button type="button" class="size-cmp px-2.5 py-1 rounded-full text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Pequeña</button>
+          <button type="button" class="size-cmp px-2.5 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm" data-design-text-token="label-sm">Mediana</button>
+          <button type="button" class="size-cmp px-2.5 py-1 rounded-full text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Grande</button>
+        </div>
+
+        <!-- Compatibility Pill -->
+        <div class="absolute inset-x-3 bottom-3 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant px-3.5 py-2 flex items-center justify-between gap-2">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Compatibilidad</span>
+          <span id="compat-score" class="font-title text-title-sm text-light-primary tabular-nums" data-design-text-token="title-sm">98% Estética | 95% Funcional</span>
+        </div>
+      </section>
+
+      <!-- Fine-Tuning Position & Size Controls -->
+      <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-3.5 flex flex-col gap-2.5">
+        <div class="flex items-center justify-between">
+          <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Ajuste fino en rostro</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">Puente 18 mm · Ancho 138 mm</span>
+        </div>
+        <div class="grid grid-cols-4 gap-2">
+          <button type="button" class="py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center gap-1 font-label text-label-sm text-light-on-surface">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_upward</span>
+            <span>Subir</span>
+          </button>
+          <button type="button" class="py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center gap-1 font-label text-label-sm text-light-on-surface">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_downward</span>
+            <span>Bajar</span>
+          </button>
+          <button type="button" class="py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center gap-1 font-label text-label-sm text-light-on-surface">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">zoom_in</span>
+            <span>+ Escala</span>
+          </button>
+          <button type="button" class="py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center gap-1 font-label text-label-sm text-light-on-surface">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">zoom_out</span>
+            <span>- Escala</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Why this frame works + Upload Photo Later option -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-3.5 flex flex-col gap-2.5">
+        <div class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-title-lg text-light-primary shrink-0" aria-hidden="true">auto_awesome</span>
+          <p id="frame-reason" class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+            Su tono carey cálido armoniza con tu paleta Otoño y su aro de acetato oculta el borde de -4.25 dp.
+          </p>
+        </div>
+        <a href="../02-captura-visagismo/CapturaYVisagismo.html" class="self-start inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface">
+          <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">add_a_photo</span>
+          <span>Subir foto después</span>
+        </a>
+      </article>
+    </main>
+
+    <!-- Sticky Bottom Decision Actions -->
+    <footer class="fixed bottom-0 left-0 right-0 max-w-md mx-auto px-page-margin py-4 bg-light-surface border-t border-light-outline-variant z-20 flex items-center gap-2.5">
+      <button type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-3.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">share</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Compartir</span>
+      </button>
+
+      <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-3.5 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">storefront</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Comprar / cotizar</span>
+      </button>
+    </footer>
+  </div>
+
+  <script data-stitch-original-script="941b32ac116e0803===../../images/user_portrait_ar.jpg|||c8a9e580688cb329===../../images/frame_carey.jpg">
+    const viewPhoto = document.getElementById('view-photo');
+    const viewRef = document.getElementById('view-ref');
+    const tryonImg = document.getElementById('tryon-img');
+
+    viewPhoto.addEventListener('click', () => {
+      tryonImg.src = 'https://lh3.googleusercontent.com/aida/ALJJyrAF7KvqAxCtyfg-2RXlEhc1-ToD0CsPmMuxcvwPu-rjrNuqrliq18OuJvRmIuuJi0fByAlA7p3_2OMg47UYeC3H67dPOSkFenFr9jF2WQrUH0bajJcmubDt-NQnL8_1H3kqtiO6Bz3ktYNtaqovH-2iI9dnE2MUDP_kr_NF8RXSgjmFrNfngLOXJvfLExb7TXo5zrK_DpkUGwJnveWgqvEgjdqPcT6yQ4unqzHG_x3k6h4Bcg2mix-Nqm0';
+      viewPhoto.className = 'px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm';
+      viewRef.className = 'px-3 py-1 rounded-full text-light-on-surface-variant font-label text-label-sm';
+    });
+    viewRef.addEventListener('click', () => {
+      tryonImg.src = 'https://lh3.googleusercontent.com/aida/ALJJyrB_gWvoq4oF1q724iw6RMaN1_2cE_iBLQDSjuf_jcvBusmL5O1Vc5Lbb46aUi0hET8rj1Nz_QracLamimHcIS3XnZ-gEe8HgyFAO4Kzx1mO-_XpdSjhzL2VU-ZYBWSz-tTFcol8iEgcvgPt4135qFmYmOlWiJBL_mOKGCw0gUyyZcX_lWdN3fq30XqjJyF5HRRGjdOdCNZkVsNposBnFurFDN5fJZK0xsyClEmjUJzwDYpGCk8';
+      viewRef.className = 'px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm';
+      viewPhoto.className = 'px-3 py-1 rounded-full text-light-on-surface-variant font-label text-label-sm';
+    });
+
+    document.querySelectorAll('.size-cmp').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.size-cmp').forEach(b => {
+          b.className = 'size-cmp px-2.5 py-1 rounded-full text-light-on-surface-variant font-label text-label-sm';
+        });
+        btn.className = 'size-cmp px-2.5 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm';
+      });
+    });
+  </script>
+
+
+</body></html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>5. Resultados - Top 6 Recomendaciones — MatchGlasses</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="43f498b01a3b643f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#C6A76B',
+        'success': '#2E6B4E',
+        'on-success': '#FFFFFF',
+        'success-container': '#D8F0E2',
+        'on-success-container': '#14402B',
+        'warning': '#A66A00',
+        'on-warning': '#060606',
+        'warning-container': '#FFE8C2',
+        'on-warning-container': '#5C3800',
+        'light-primary': '#71551C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#8C6D32',
+        'light-on-primary-container': '#FFF7EF',
+        'light-secondary': '#6C5C42',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F6E0BE',
+        'light-on-secondary-container': '#4A3C26',
+        'light-tertiary': '#425A80',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D5E3FF',
+        'light-on-tertiary-container': '#163154',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F3',
+        'light-on-background': '#1E1B16',
+        'light-surface': '#FFF8F3',
+        'light-surface-dim': '#E1D9D1',
+        'light-surface-bright': '#FFF8F3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FBF2EA',
+        'light-surface-container': '#F5EDE4',
+        'light-surface-container-high': '#EFE7DF',
+        'light-surface-container-highest': '#E9E1D9',
+        'light-on-surface': '#1E1B16',
+        'light-surface-variant': '#EEE1D0',
+        'light-on-surface-variant': '#4E4639',
+        'light-outline': '#7F7668',
+        'light-outline-variant': '#D1C5B5',
+        'light-inverse-surface': '#34302B',
+        'light-inverse-on-surface': '#F8EFE7',
+        'light-inverse-primary': '#E7C17D',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#E7C17D',
+        'dark-on-primary': '#412D00',
+        'dark-primary-container': '#8C6D32',
+        'dark-on-primary-container': '#FFF7EF',
+        'dark-secondary': '#D9C4A3',
+        'dark-on-secondary': '#3B2E18',
+        'dark-secondary-container': '#53452C',
+        'dark-on-secondary-container': '#F6E0BE',
+        'dark-tertiary': '#AFC8F3',
+        'dark-on-tertiary': '#163154',
+        'dark-tertiary-container': '#2F476C',
+        'dark-on-tertiary-container': '#D5E3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#16130E',
+        'dark-on-background': '#E9E1D9',
+        'dark-surface': '#16130E',
+        'dark-surface-dim': '#16130E',
+        'dark-surface-bright': '#3D3933',
+        'dark-surface-container-lowest': '#110E09',
+        'dark-surface-container-low': '#1E1B16',
+        'dark-surface-container': '#221F1A',
+        'dark-surface-container-high': '#2D2924',
+        'dark-surface-container-highest': '#38342F',
+        'dark-on-surface': '#E9E1D9',
+        'dark-surface-variant': '#4E4639',
+        'dark-on-surface-variant': '#D1C5B5',
+        'dark-outline': '#9A8F80',
+        'dark-outline-variant': '#4E4639',
+        'dark-inverse-surface': '#E9E1D9',
+        'dark-inverse-on-surface': '#34302B',
+        'dark-inverse-primary': '#775A20',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&amp;family=Raleway:wght@400;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto flex flex-col justify-between bg-light-surface">
+    <!-- Top Contextual Header -->
+    <header class="px-page-margin pt-4 pb-3 flex items-center justify-between border-b border-light-outline-variant bg-light-surface sticky top-0 z-20">
+      <a href="../04-formula-optica/FormulaOptica.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Volver a fórmula óptica" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+      <div class="flex flex-col items-center">
+        <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Top 6 Recomendaciones</span>
+        <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Paso 5 de 6 · Resultados</span>
+      </div>
+      <div class="w-10"></div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-5 flex flex-col gap-5 pb-28">
+      <!-- Progress Bar -->
+      <div class="w-full h-1.5 rounded-full bg-light-surface-container-high overflow-hidden" aria-label="Progreso paso 5 de 6">
+        <div class="w-5/6 h-full rounded-full bg-light-primary"></div>
+      </div>
+
+      <!-- Heading + Filter Summary -->
+      <section class="flex flex-col gap-2">
+        <h1 class="font-headline text-headline-lg-mobile text-light-on-surface text-balance" data-design-text-token="headline-lg-mobile">6 monturas ideales para ti</h1>
+        <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Filtradas por rostro Ovalado/Corazón, paleta Otoño Cálido, talla Mediana y fórmula -4.25 dp (Índice 1.67).</p>
+      </section>
+
+      <!-- Top 6 Filtered Frames List -->
+      <section class="flex flex-col gap-3" aria-label="Listado Top 6 monturas">
+        <!-- 1 -->
+        <a href="../06-recomendaciones-ar/RecomendacionesYProbadorAR.html" class="rounded-lg bg-light-secondary-container border-2 border-light-primary p-3.5 flex gap-3 items-center hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB_gWvoq4oF1q724iw6RMaN1_2cE_iBLQDSjuf_jcvBusmL5O1Vc5Lbb46aUi0hET8rj1Nz_QracLamimHcIS3XnZ-gEe8HgyFAO4Kzx1mO-_XpdSjhzL2VU-ZYBWSz-tTFcol8iEgcvgPt4135qFmYmOlWiJBL_mOKGCw0gUyyZcX_lWdN3fq30XqjJyF5HRRGjdOdCNZkVsNposBnFurFDN5fJZK0xsyClEmjUJzwDYpGCk8" alt="Top 1 Carey Acetato" class="w-20 h-16 rounded-md object-cover shrink-0 border border-light-outline-variant" data-stitch-original-src="c8a9e580688cb329===../../images/frame_carey.jpg">
+          <div class="flex-1 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-title text-title-sm text-light-on-secondary-container" data-design-text-token="title-sm">1. Carey Acetato</span>
+              <span class="px-2 py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums" data-design-text-token="label-sm">98%</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded-full bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">Visagismo</span>
+              <span class="px-2 py-0.5 rounded-full bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">Colorimetría</span>
+              <span class="px-2 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">Aro 1.67</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 2 -->
+        <a href="../06-recomendaciones-ar/RecomendacionesYProbadorAR.html" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-3.5 flex gap-3 items-center hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCy1oMza5Zlxd8odA7Raz3CL3Ksg1NLEkpn-BfjPUQY8RecW3znrBGZ3QUc7v3WI4hP5LiuaRI7BT3tw02NZf2IAJW5N-eFLgq-U2nWZVKcGy7b6m8vT1sV1eyQxBQ3b6I1yO2hzz5h0pLW7TMRo1KodbgURNEKkLBFaiaz389VMjmtoQOI5ueTUJRyhBTBdhRLlq-bD2_Z_RMifBcczb0g_RoCSBaeqv_zP6OQ-XjhlXXesCj3myuNjtU" alt="Top 2 Híbrido Metal TR90" class="w-20 h-16 rounded-md object-cover shrink-0 border border-light-outline-variant" data-stitch-original-src="48fc827693492b37===../../images/frame_metal_tr90.jpg">
+          <div class="flex-1 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">2. Híbrido Metal / TR90</span>
+              <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-primary font-label text-label-sm tabular-nums" data-design-text-token="label-sm">95%</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Visagismo</span>
+              <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Dorado cálido</span>
+              <span class="px-2 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">Ligero</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 3 -->
+        <a href="../06-recomendaciones-ar/RecomendacionesYProbadorAR.html" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-3.5 flex gap-3 items-center hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCBWwJdIO6PjrxZ__g7GEaNQsEzupJ5f5BP4gL6VITVxiXGIIw9m3zl8u5shuopHy2ZnJY2yQrwj_mWX3ImI2S9i6qSC4StPh-YWOrBzZgqzyt8NFYVLCKUjFdowHqFx4pvZN_mlQwy3fYWXoEW4u-gBQccd1WB2LhPLCFy-HLqyjHWUWiRYSpcg1ZLSEmW3MuGuujLtDiTxJM4Hrgk2ePlCnBjAYFEQkZjFSH-dW2hm_W0iHPVFAIQfGrB4-c" alt="Top 3 Wellington Negro" class="w-20 h-16 rounded-md object-cover shrink-0 border border-light-outline-variant" data-stitch-original-src="dfba5e66c0ab4ed8===../../images/frame_minimal_black.jpg">
+          <div class="flex-1 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">3. Wellington Clásico</span>
+              <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-primary font-label text-label-sm tabular-nums" data-design-text-token="label-sm">94%</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Geométrico</span>
+              <span class="px-2 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">Oculta grosor</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 4 -->
+        <a href="../06-recomendaciones-ar/RecomendacionesYProbadorAR.html" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-3.5 flex gap-3 items-center hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDBKUTm1EJRp0OFxSzfN4voAApBsa6ztivQIuL7okbu3qdWX_rNOO3ySJRvTWOKyIDKxDv-8eP4GyTzxTEMNb2UKy1VsFTsyoXt5PolIq1FBpGAvoZmnNoLyD-24iKB5lb4yNb64ZNkYCZo23tlhM8owbmB173qOekMc7O9JEPaftypEi82krC9Ys2leCn9nCfjrGnkxNSyAx6F3BBDmJK90A05JKCkagjObdOzm_7DAFcZ3iOPBEjOt9vZeIU" alt="Top 4 Oliva Acetato" class="w-20 h-16 rounded-md object-cover shrink-0 border border-light-outline-variant" data-stitch-original-src="a4db5d39b0f720fa===../../images/frame_olive_acetate.jpg">
+          <div class="flex-1 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">4. Oliva Translúcido</span>
+              <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-primary font-label text-label-sm tabular-nums" data-design-text-token="label-sm">91%</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Colorimetría</span>
+              <span class="px-2 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">Acetato 1.67</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 5 -->
+        <a href="../06-recomendaciones-ar/RecomendacionesYProbadorAR.html" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-3.5 flex gap-3 items-center hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBc3LskFUdnpfllndw5WIS-db15bAsFjZwss5gHSoWROG7fT4wKYPY7Q-LnsbVVGUqLLcXG-KL0-v8Q61lIXLJSh4sAZovMjSVL4X7z0uonkNHE18IIsMBUa9RMf_cLmMV6SJ6KIMlwRjdxKAo5OWqdAeksLZMTQ4WNLq0v8bnCNKrODSAC3QhUZYB1DK3hHqh6mjdk8K0ZgZrn9of5BEOnscjSH1M0LKYGePlCe32RcgeQJJkl8exBsqTqQwU" alt="Top 5 Champán Cat-Eye" class="w-20 h-16 rounded-md object-cover shrink-0 border border-light-outline-variant" data-stitch-original-src="7fc57579eb8f0b3e===../../images/frame_champagne_cat.jpg">
+          <div class="flex-1 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">5. Champán Suave</span>
+              <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-primary font-label text-label-sm tabular-nums" data-design-text-token="label-sm">89%</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Visagismo</span>
+              <span class="px-2 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">Soporte alto</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 6 -->
+        <a href="../06-recomendaciones-ar/RecomendacionesYProbadorAR.html" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-3.5 flex gap-3 items-center hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB4CDwYngbQRDAnetsfPQF4LIl1ceXyIFc56em0vFvx3tBc2JKNqGx11iT2MIz6PbiDDB1yLI9nsZ8QJOsrVJ5CFgpbxHrXctThWKahTcl8BPzoyuiMwAwcb8DJ2VwCkM_uc0uBi6zSd6I4OKL7EBipOkFlUMEet5XHNDACRFKWUF52HzoPDrWU1293HVSHbCS15d86dFb2-i2HcT9vaI-y4wWdIZmuUrBnJ4GDF7fmRL8Dteq7PufLJZP_" alt="Top 6 Havana Panto" class="w-20 h-16 rounded-md object-cover shrink-0 border border-light-outline-variant" data-stitch-original-src="7b22a7011d8b10c7===../../images/frame_havana_round.jpg">
+          <div class="flex-1 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">6. Havana Panto</span>
+              <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-primary font-label text-label-sm tabular-nums" data-design-text-token="label-sm">87%</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Colorimetría</span>
+              <span class="px-2 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">Borde fino</span>
+            </div>
+          </div>
+        </a>
+      </section>
+
+      <!-- Alternativas cercanas -->
+      <section class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-2">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">explore</span>
+          <h2 class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Alternativas cercanas</h2>
+        </div>
+        <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+          Si buscas monturas más grandes o al aire, ampliamos a 4 opciones en titanio con adelgazamiento 1.74.
+        </p>
+        <button type="button" class="self-start px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface">
+          Ver alternativas cercanas
+        </button>
+      </section>
+    </main>
+
+    <!-- Sticky Bottom Action -->
+    <footer class="fixed bottom-0 left-0 right-0 max-w-md mx-auto px-page-margin py-4 bg-light-surface border-t border-light-outline-variant z-20">
+      <a href="../06-recomendaciones-ar/RecomendacionesYProbadorAR.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">view_in_ar</span>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Probar seleccionada en foto</span>
+      </a>
+    </footer>
+  </div>
+
+
+</body></html>
