@@ -13,6 +13,7 @@ interface MenuDrawerProps {
   state: ConsultationState;
   onNavigate: (step: StepId) => void;
   onSelectFavorite: (frameId: string) => void;
+  onOpenAccount: () => void;
   onReset: () => void;
 }
 
@@ -31,6 +32,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
   state,
   onNavigate,
   onSelectFavorite,
+  onOpenAccount,
   onReset,
 }) => {
   if (!open) return null;
@@ -87,6 +89,17 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
               );
             })}
           </nav>
+
+          <button
+            type="button"
+            onClick={onOpenAccount}
+            className="w-full text-left px-3 py-2.5 rounded-lg flex flex-row items-center gap-2.5 bg-light-surface-container-lowest border border-light-outline-variant hover:bg-light-surface-container-low text-light-on-surface transition-colors cursor-pointer"
+          >
+            <span className="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">
+              account_circle
+            </span>
+            <span className="font-title text-title-sm">Mi cuenta y consultas</span>
+          </button>
 
           <section className="flex flex-col gap-2">
             <span className="font-label text-label-sm text-light-on-surface-variant">

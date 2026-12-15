@@ -11,6 +11,7 @@ import { Step4FormulaScreen } from './components/screens/Step4FormulaScreen';
 import { Step5ResultsScreen } from './components/screens/Step5ResultsScreen';
 import { Step6TryOnScreen } from './components/screens/Step6TryOnScreen';
 import { ConsultationState, INITIAL_STATE, StepId } from './data/matchglasses';
+import { AccountScreen } from './components/screens/AccountScreen';
 
 const STORAGE_KEY = 'matchglasses_consultation_v1';
 
@@ -29,6 +30,7 @@ export default function App() {
   });
 
   const [menuOpen, setMenuOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
 
   useEffect(() => {
     try {
@@ -50,6 +52,19 @@ export default function App() {
     localStorage.removeItem(STORAGE_KEY);
     setState(INITIAL_STATE);
   };
+
+  if (accountOpen) {
+    return (
+      <AccountScreen
+        consultationState={state}
+        onBack={() => setAccountOpen(false)}
+        onContinue={(consultationState) => {
+          setState(consultationState);
+          setAccountOpen(false);
+        }}
+      />
+    );
+  }
 
   const isDarkScreen = state.currentStep === 'step2a';
 
@@ -201,6 +216,10 @@ export default function App() {
         onSelectFavorite={(frameId) =>
           setState((prev) => ({ ...prev, selectedFrameId: frameId, currentStep: 'step6' }))
         }
+        onOpenAccount={() => {
+          setMenuOpen(false);
+          setAccountOpen(true);
+        }}
         onReset={handleReset}
       />
     </div>
