@@ -49,6 +49,7 @@ export const Step2BGalleryScreen: React.FC<Step2BGalleryProps> = ({
           ...prev,
           photoDataUrl: dataUrl,
           photoSource: 'gallery',
+          photoAnalysis: null,
           photoValidation: {
             lighting: lightingOk,
             frontal: true,

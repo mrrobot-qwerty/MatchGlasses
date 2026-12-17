@@ -1,14 +1,15 @@
 import React, { useState } from 'react';
-import {
-  ConsultationState,
-  evaluatePrescription,
-  FrameProduct,
-  rankFrames,
-} from '../../data/matchglasses';
+import type { Session } from '@supabase/supabase-js';
+import { evaluatePrescription, rankFrames } from '../../data/matchglasses';
+import type { ConsultationState, FrameProduct } from '../../data/matchglasses';
+import { AgentRecommendationsPanel } from '../AgentRecommendationsPanel';
 import { SmartImage } from '../SmartImage';
 
 interface Step5ResultsProps {
   state: ConsultationState;
+  session: Session | null;
+  onOpenAccount: () => void;
+  onGoToDiagnosis: () => void;
   onSelectFrame: (frameId: string, openTryOn?: boolean) => void;
   onBack: () => void;
   onTrySelected: () => void;
@@ -16,6 +17,9 @@ interface Step5ResultsProps {
 
 export const Step5ResultsScreen: React.FC<Step5ResultsProps> = ({
   state,
+  session,
+  onOpenAccount,
+  onGoToDiagnosis,
   onSelectFrame,
   onBack,
   onTrySelected,
@@ -122,7 +126,7 @@ export const Step5ResultsScreen: React.FC<Step5ResultsProps> = ({
         </button>
         <div className="flex flex-col items-center">
           <span className="font-title text-title-sm text-light-on-surface">
-            Top 6 Recomendaciones
+            {session ? 'Asesoría con IA' : 'Top 6 de demostración'}
           </span>
           <span className="font-label text-label-sm text-light-primary">
             Paso 5 de 6 · Resultados
@@ -144,64 +148,77 @@ export const Step5ResultsScreen: React.FC<Step5ResultsProps> = ({
         {/* Heading + Filter Summary */}
         <section className="flex flex-col gap-2">
           <h1 className="font-headline text-headline-lg-mobile text-light-on-surface text-balance">
-            6 monturas ideales para ti
+            {session ? 'Recomendaciones MatchGlasses' : 'Recomendaciones de demostración'}
           </h1>
           <p className="font-body text-body-sm text-light-on-surface-variant text-pretty">
-            Filtradas por rostro {faceLabel}, paleta {paletteLabel}, talla {sizeLabel} y fórmula{' '}
-            {rxEval.summaryTag}.
+            {session
+              ? 'Usa el análisis de tu foto para consultar el catálogo real de distribuidores.'
+              : `Catálogo de ejemplo filtrado por rostro ${faceLabel}, paleta ${paletteLabel}, talla ${sizeLabel} y fórmula ${rxEval.summaryTag}.`}
           </p>
         </section>
 
-        {/* Top 6 Filtered Frames List */}
-        <section className="flex flex-col gap-3" aria-label="Listado Top 6 monturas">
-          {top6.map((frame, i) => renderCard(frame, i))}
-        </section>
+        {session && (
+          <AgentRecommendationsPanel
+            state={state}
+            session={session}
+            onOpenAccount={onOpenAccount}
+            onGoToDiagnosis={onGoToDiagnosis}
+          />
+        )}
 
-        {/* Alternativas cercanas */}
-        <section className="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-3">
-          <div className="flex items-center gap-2">
-            <span className="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">
-              explore
-            </span>
-            <h2 className="font-title text-title-sm text-light-on-surface">
-              Alternativas cercanas
-            </h2>
-          </div>
-          <p className="font-body text-body-sm text-light-on-surface-variant text-pretty">
-            Si buscas monturas más grandes o al aire, ampliamos a 4 opciones en titanio con
-            adelgazamiento 1.74.
-          </p>
-          <button
-            type="button"
-            onClick={() => setShowAlternatives((v) => !v)}
-            className="self-start px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container transition-colors cursor-pointer"
-          >
-            {showAlternatives ? 'Ocultar alternativas' : 'Ver alternativas cercanas'}
-          </button>
+        {!session && (
+          <>
+            <section className="flex flex-col gap-3" aria-label="Listado de monturas de demostración">
+              {top6.map((frame, i) => renderCard(frame, i))}
+            </section>
 
-          {showAlternatives && (
-            <div className="flex flex-col gap-2.5 pt-1">
-              {alternatives.map((frame, i) => renderCard(frame, i + 6))}
-            </div>
-          )}
-        </section>
+            <section className="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-3">
+              <div className="flex items-center gap-2">
+                <span className="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">
+                  explore
+                </span>
+                <h2 className="font-title text-title-sm text-light-on-surface">
+                  Alternativas cercanas
+                </h2>
+              </div>
+              <p className="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                Si buscas monturas más grandes o al aire, ampliamos a 4 opciones en titanio con
+                adelgazamiento 1.74.
+              </p>
+              <button
+                type="button"
+                onClick={() => setShowAlternatives((v) => !v)}
+                className="self-start px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container transition-colors cursor-pointer"
+              >
+                {showAlternatives ? 'Ocultar alternativas' : 'Ver alternativas cercanas'}
+              </button>
+
+              {showAlternatives && (
+                <div className="flex flex-col gap-2.5 pt-1">
+                  {alternatives.map((frame, i) => renderCard(frame, i + 6))}
+                </div>
+              )}
+            </section>
+          </>
+        )}
       </main>
 
-      {/* Sticky Bottom Action */}
-      <footer className="sticky bottom-0 left-0 right-0 w-full px-page-margin py-4 bg-light-surface border-t border-light-outline-variant z-20">
-        <button
-          type="button"
-          onClick={onTrySelected}
-          className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change cursor-pointer"
-        >
-          <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-            view_in_ar
-          </span>
-          <span className="font-label text-label-lg whitespace-nowrap">
-            Probar seleccionada en foto
-          </span>
-        </button>
-      </footer>
+      {!session && (
+        <footer className="sticky bottom-0 left-0 right-0 w-full px-page-margin py-4 bg-light-surface border-t border-light-outline-variant z-20">
+          <button
+            type="button"
+            onClick={onTrySelected}
+            className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change cursor-pointer"
+          >
+            <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+              view_in_ar
+            </span>
+            <span className="font-label text-label-lg whitespace-nowrap">
+              Probar demo seleccionada en foto
+            </span>
+          </button>
+        </footer>
+      )}
     </div>
   );
 };

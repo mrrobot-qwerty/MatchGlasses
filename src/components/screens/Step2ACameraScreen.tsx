@@ -94,6 +94,7 @@ export const Step2ACameraScreen: React.FC<Step2ACameraProps> = ({
           ...prev,
           photoDataUrl: dataUrl,
           photoSource: 'camera',
+          photoAnalysis: null,
           photoValidation: { lighting: true, frontal: true, clear: true },
         }));
       }

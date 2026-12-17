@@ -10,10 +10,36 @@ import { Step3DiagnosisScreen } from './components/screens/Step3DiagnosisScreen'
 import { Step4FormulaScreen } from './components/screens/Step4FormulaScreen';
 import { Step5ResultsScreen } from './components/screens/Step5ResultsScreen';
 import { Step6TryOnScreen } from './components/screens/Step6TryOnScreen';
-import { ConsultationState, INITIAL_STATE, StepId } from './data/matchglasses';
+import {
+  ConsultationState,
+  INITIAL_STATE,
+  parsePhotoAnalysis,
+  StepId,
+} from './data/matchglasses';
 import { AccountScreen } from './components/screens/AccountScreen';
+import { DismissibleAlert } from './components/DismissibleAlert';
+import type { Session } from '@supabase/supabase-js';
+import { supabase } from './lib/supabase';
 
 const STORAGE_KEY = 'matchglasses_consultation_v1';
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null;
+}
+
+function isStepId(value: unknown): value is StepId {
+  return [
+    'step1',
+    'step2',
+    'step2a',
+    'step2b',
+    'step2c',
+    'step3',
+    'step4',
+    'step5',
+    'step6',
+  ].includes(String(value));
+}
 
 export default function App() {
   const [state, setState] = useState<ConsultationState>(() => {
@@ -31,6 +57,97 @@ export default function App() {
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
+  const [session, setSession] = useState<Session | null>(null);
+  const [authReady, setAuthReady] = useState(false);
+  const [resumeError, setResumeError] = useState('');
+
+  useEffect(() => {
+    let active = true;
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event, nextSession) => {
+      setSession(nextSession);
+      if (event === 'SIGNED_IN') setAccountOpen(false);
+      if (event === 'SIGNED_OUT') setState(INITIAL_STATE);
+    });
+
+    void (async () => {
+      try {
+        const { data, error } = await supabase.auth.getSession();
+        if (!active) return;
+        if (error) throw error;
+        setSession(data.session);
+        setAuthReady(true);
+      } catch (error: unknown) {
+        if (!active) return;
+        setResumeError(error instanceof Error ? error.message : 'No se pudo comprobar la sesión.');
+        setAuthReady(true);
+      }
+    })();
+
+    return () => {
+      active = false;
+      subscription.unsubscribe();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!authReady || !session) return;
+    let active = true;
+
+    void (async () => {
+      try {
+        const { data: record, error } = await supabase
+          .from('consultas')
+          .select('id, estado, paso_actual, foto_url, analisis_facial')
+          .or(`usuario_id.eq.${session.user.id},optometra_id.eq.${session.user.id}`)
+          .neq('paso_actual', 'step6')
+          .order('updated_at', { ascending: false })
+          .limit(1)
+          .maybeSingle();
+        if (error) throw error;
+        if (!record || !active) return;
+
+        const storedState =
+          isRecord(record.estado) && isRecord(record.estado.snapshot)
+            ? record.estado.snapshot
+            : {};
+        const nextState: ConsultationState = {
+          ...INITIAL_STATE,
+          ...storedState,
+          consultationId: record.id,
+          photoAnalysis: parsePhotoAnalysis(record.analisis_facial) ??
+            parsePhotoAnalysis(storedState.photoAnalysis),
+          currentStep: isStepId(record.paso_actual) ? record.paso_actual : INITIAL_STATE.currentStep,
+          photoDataUrl: null,
+        };
+
+        if (record.foto_url) {
+          const { data, error: photoError } = await supabase.storage
+            .from('consultation-photos')
+            .createSignedUrl(record.foto_url, 3600);
+          if (photoError) throw photoError;
+          nextState.photoDataUrl = data.signedUrl;
+          nextState.photoSource = 'gallery';
+        }
+
+        if (active) {
+          setState(nextState);
+          setResumeError('');
+        }
+      } catch (error: unknown) {
+        if (active) {
+          setResumeError(
+            error instanceof Error ? error.message : 'No se pudo reanudar la consulta guardada.',
+          );
+        }
+      }
+    })();
+
+    return () => {
+      active = false;
+    };
+  }, [authReady, session?.user.id]);
 
   useEffect(() => {
     try {
@@ -129,6 +246,8 @@ export default function App() {
             onChange={setState}
             onBackToMethod={() => goTo('step2')}
             onNext={() => goTo('step4')}
+            session={session}
+            onOpenAccount={() => setAccountOpen(true)}
           />
         );
       case 'step4':
@@ -157,6 +276,9 @@ export default function App() {
         return (
           <Step5ResultsScreen
             state={state}
+            session={session}
+            onOpenAccount={() => setAccountOpen(true)}
+            onGoToDiagnosis={() => goTo('step3')}
             onSelectFrame={(frameId, openTryOn) =>
               setState((prev) => ({
                 ...prev,
@@ -199,13 +321,24 @@ export default function App() {
           {renderScreen()}
         </div>
 
-        <DesktopDossier
-          state={state}
-          onNavigate={goTo}
-          onSelectFrame={(frameId) =>
-            setState((prev) => ({ ...prev, selectedFrameId: frameId, currentStep: 'step6' }))
-          }
-        />
+        {resumeError && (
+          <DismissibleAlert
+            className="fixed bottom-4 left-4 right-4 z-40 mx-auto max-w-md"
+            onDismiss={() => setResumeError('')}
+          >
+            No se pudo reanudar la consulta: {resumeError}
+          </DismissibleAlert>
+        )}
+
+        {!session && (
+          <DesktopDossier
+            state={state}
+            onNavigate={goTo}
+            onSelectFrame={(frameId) =>
+              setState((prev) => ({ ...prev, selectedFrameId: frameId, currentStep: 'step6' }))
+            }
+          />
+        )}
       </div>
 
       <MenuDrawer

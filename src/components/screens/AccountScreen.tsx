@@ -1,7 +1,14 @@
 import { FormEvent, useEffect, useState } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { supabase } from '../../lib/supabase';
-import { ConsultationState, INITIAL_STATE, StepId } from '../../data/matchglasses';
+import { compressPhoto } from '../../lib/photo';
+import { DismissibleAlert } from '../DismissibleAlert';
+import {
+  ConsultationState,
+  INITIAL_STATE,
+  parsePhotoAnalysis,
+  StepId,
+} from '../../data/matchglasses';
 
 type AuthMode = 'signin' | 'signup';
 
@@ -11,6 +18,7 @@ interface ConsultationRecord {
   estado: unknown;
   paso_actual: string | null;
   foto_url: string | null;
+  analisis_facial: unknown;
   formula: unknown;
   selected_frame_id: string | null;
   created_at: string;
@@ -41,7 +49,7 @@ const STEPS: { id: StepId; label: string }[] = [
 ];
 
 const CONSULTATION_FIELDS =
-  'id, usuario_id, estado, paso_actual, foto_url, formula, selected_frame_id, created_at, updated_at';
+  'id, usuario_id, estado, paso_actual, foto_url, analisis_facial, formula, selected_frame_id, created_at, updated_at';
 
 function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null;
@@ -49,6 +57,10 @@ function isObject(value: unknown): value is Record<string, unknown> {
 
 function isStepId(value: unknown): value is StepId {
   return STEPS.some((step) => step.id === value);
+}
+
+function isUuid(value: string): boolean {
+  return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
 }
 
 function getStoredConsultation(record: ConsultationRecord): StoredConsultation {
@@ -69,8 +81,13 @@ function getStoredConsultation(record: ConsultationRecord): StoredConsultation {
     snapshot: {
       ...INITIAL_STATE,
       ...snapshot,
+      consultationId: record.id,
+      photoAnalysis:
+        parsePhotoAnalysis(record.analisis_facial) ??
+        parsePhotoAnalysis(snapshot.photoAnalysis),
       currentStep: rawStep,
       photoDataUrl: null,
+      photoSource: record.foto_url ? 'gallery' : snapshot.photoSource ?? INITIAL_STATE.photoSource,
       photoValidation: {
         ...INITIAL_STATE.photoValidation,
         ...(isObject(snapshot.photoValidation) ? snapshot.photoValidation : {}),
@@ -115,6 +132,7 @@ export function AccountScreen({
   const [editingRecord, setEditingRecord] = useState<ConsultationRecord | null>(null);
   const [formTitle, setFormTitle] = useState('');
   const [formStep, setFormStep] = useState<StepId>(consultationState.currentStep);
+  const [photoStorageConsent, setPhotoStorageConsent] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -161,7 +179,7 @@ export function AccountScreen({
         const { data, error } = await supabase
           .from('consultas')
           .select(CONSULTATION_FIELDS)
-          .eq('usuario_id', session.user.id)
+          .or(`usuario_id.eq.${session.user.id},optometra_id.eq.${session.user.id}`)
           .order('updated_at', { ascending: false });
         if (!active) return;
         if (error) {
@@ -228,6 +246,7 @@ export function AccountScreen({
     setEditingRecord(null);
     setFormTitle(`Consulta ${records.length + 1}`);
     setFormStep(consultationState.currentStep);
+    setPhotoStorageConsent(false);
     setErrorMessage('');
     setFormOpen(true);
   };
@@ -237,27 +256,56 @@ export function AccountScreen({
     setEditingRecord(record);
     setFormTitle(stored.title);
     setFormStep(stored.snapshot.currentStep);
+    setPhotoStorageConsent(false);
     setErrorMessage('');
     setFormOpen(true);
+  };
+
+  const handleContinue = async (record: ConsultationRecord) => {
+    setErrorMessage('');
+    const stored = getStoredConsultation(record);
+    try {
+      if (record.foto_url) {
+        const { data, error } = await supabase.storage
+          .from('consultation-photos')
+          .createSignedUrl(record.foto_url, 3600);
+        if (error) throw error;
+        stored.snapshot.photoDataUrl = data.signedUrl;
+      }
+      onContinue(stored.snapshot);
+    } catch (error: unknown) {
+      setErrorMessage(getErrorMessage(error));
+    }
   };
 
   const handleSaveConsultation = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!session) return;
 
-    setBusy(true);
-    setErrorMessage('');
     const sourceState = editingRecord
       ? getStoredConsultation(editingRecord).snapshot
       : consultationState;
+    if (
+      sourceState.photoSource !== 'default' &&
+      sourceState.photoDataUrl?.startsWith('data:image/') &&
+      !photoStorageConsent
+    ) {
+      setErrorMessage('Confirma que autorizas guardar la foto en el almacenamiento privado de Supabase.');
+      return;
+    }
+
+    setBusy(true);
+    setErrorMessage('');
     const snapshot: ConsultationState = {
       ...sourceState,
+      consultationId: editingRecord?.id ?? sourceState.consultationId,
       currentStep: formStep,
       photoDataUrl: null,
     };
     const estado = { title: formTitle.trim(), snapshot };
 
     try {
+      let consultationId = editingRecord?.id;
       if (editingRecord) {
         const { data, error } = await supabase
           .from('consultas')
@@ -265,7 +313,8 @@ export function AccountScreen({
             estado,
             paso_actual: formStep,
             formula: snapshot.rx,
-            selected_frame_id: snapshot.selectedFrameId,
+            analisis_facial: snapshot.photoAnalysis ?? {},
+            selected_frame_id: isUuid(snapshot.selectedFrameId) ? snapshot.selectedFrameId : null,
           })
           .eq('id', editingRecord.id)
           .eq('usuario_id', session.user.id)
@@ -274,7 +323,7 @@ export function AccountScreen({
         if (error) throw error;
         if (!data) throw new Error('No se encontró la consulta para actualizar.');
       } else {
-        const { error } = await supabase
+        const { data, error } = await supabase
           .from('consultas')
           .insert({
             usuario_id: session.user.id,
@@ -282,11 +331,33 @@ export function AccountScreen({
             paso_actual: formStep,
             foto_url: null,
             formula: snapshot.rx,
-            selected_frame_id: snapshot.selectedFrameId,
+            analisis_facial: snapshot.photoAnalysis ?? {},
+            selected_frame_id: isUuid(snapshot.selectedFrameId) ? snapshot.selectedFrameId : null,
           })
           .select('id')
           .single();
         if (error) throw error;
+        consultationId = data.id;
+      }
+
+      if (
+        consultationId &&
+        sourceState.photoSource !== 'default' &&
+        sourceState.photoDataUrl?.startsWith('data:image/')
+      ) {
+        const photo = await compressPhoto(sourceState.photoDataUrl);
+        const path = `${session.user.id}/${consultationId}/${crypto.randomUUID()}.jpg`;
+        const { error: uploadError } = await supabase.storage
+          .from('consultation-photos')
+          .upload(path, photo, { contentType: 'image/jpeg', upsert: true });
+        if (uploadError) throw uploadError;
+
+        const { error: photoUpdateError } = await supabase
+          .from('consultas')
+          .update({ foto_url: path })
+          .eq('id', consultationId)
+          .eq('usuario_id', session.user.id);
+        if (photoUpdateError) throw photoUpdateError;
       }
 
       setFormOpen(false);
@@ -316,6 +387,14 @@ export function AccountScreen({
       if (error) throw error;
       if (!data?.length) throw new Error('No se encontró la consulta para eliminar.');
       setRecords((current) => current.filter((item) => item.id !== record.id));
+      if (record.foto_url) {
+        const { error: photoError } = await supabase.storage
+          .from('consultation-photos')
+          .remove([record.foto_url]);
+        if (photoError) {
+          throw new Error(`Consulta eliminada, pero no se pudo borrar su foto: ${photoError.message}`);
+        }
+      }
       setNotice('Consulta eliminada.');
     } catch (error: unknown) {
       setErrorMessage(getErrorMessage(error));
@@ -514,27 +593,31 @@ export function AccountScreen({
                         <div className="flex flex-wrap gap-2">
                           <button
                             type="button"
-                            onClick={() => onContinue(stored.snapshot)}
+                            onClick={() => void handleContinue(record)}
                             className="px-3.5 py-2 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-sm transition-colors cursor-pointer"
                           >
                             Continuar
                           </button>
-                          <button
-                            type="button"
-                            onClick={() => openEditForm(record)}
-                            disabled={busy}
-                            className="px-3.5 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low disabled:opacity-60 transition-colors cursor-pointer"
-                          >
-                            Editar
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => handleDelete(record)}
-                            disabled={busy}
-                            className="px-3.5 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-error hover:bg-light-error-container disabled:opacity-60 transition-colors cursor-pointer"
-                          >
-                            Eliminar
-                          </button>
+                          {record.usuario_id === session.user.id && (
+                            <>
+                              <button
+                                type="button"
+                                onClick={() => openEditForm(record)}
+                                disabled={busy}
+                                className="px-3.5 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low disabled:opacity-60 transition-colors cursor-pointer"
+                              >
+                                Editar
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleDelete(record)}
+                                disabled={busy}
+                                className="px-3.5 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-error hover:bg-light-error-container disabled:opacity-60 transition-colors cursor-pointer"
+                              >
+                                Eliminar
+                              </button>
+                            </>
+                          )}
                         </div>
                       </article>
                     );
@@ -546,9 +629,9 @@ export function AccountScreen({
         )}
 
         {errorMessage && (
-          <p className="rounded-md bg-light-error-container px-3 py-2.5 font-body text-body-sm text-light-on-error-container" role="alert">
+          <DismissibleAlert onDismiss={() => setErrorMessage('')}>
             {errorMessage}
-          </p>
+          </DismissibleAlert>
         )}
         {notice && !errorMessage && (
           <p className="rounded-md bg-success-container px-3 py-2.5 font-body text-body-sm text-on-success-container" role="status">
@@ -616,13 +699,25 @@ export function AccountScreen({
                   ))}
                 </select>
               </label>
-              <p className="font-body text-body-sm text-light-on-surface-variant">
-                Por privacidad, la foto de prueba no se incluye en la copia guardada.
-              </p>
+              {!editingRecord &&
+                consultationState.photoSource !== 'default' &&
+                consultationState.photoDataUrl?.startsWith('data:image/') && (
+                  <label className="flex items-start gap-2 rounded-md bg-light-surface-container-low p-3">
+                    <input
+                      type="checkbox"
+                      checked={photoStorageConsent}
+                      onChange={(event) => setPhotoStorageConsent(event.target.checked)}
+                      className="mt-1 accent-light-primary"
+                    />
+                    <span className="font-body text-body-sm text-light-on-surface-variant">
+                      Autorizo guardar esta foto de forma privada en Supabase para poder reanudar la consulta.
+                    </span>
+                  </label>
+                )}
               {errorMessage && (
-                <p className="rounded-md bg-light-error-container px-3 py-2.5 font-body text-body-sm text-light-on-error-container" role="alert">
+                <DismissibleAlert onDismiss={() => setErrorMessage('')}>
                   {errorMessage}
-                </p>
+                </DismissibleAlert>
               )}
               <div className="flex gap-2">
                 <button

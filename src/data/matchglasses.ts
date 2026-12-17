@@ -23,6 +23,8 @@ export type ViewMode = 'foto' | 'referencia';
 export type SizeComparison = 'pequena' | 'mediana' | 'grande';
 
 export interface ConsultationState {
+  consultationId: string | null;
+  photoAnalysis: PhotoAnalysis | null;
   currentStep: StepId;
   tipo: EyewearType;
   linea: StyleLine;
@@ -63,6 +65,52 @@ export interface ConsultationState {
     offsetY: number;
     offsetX: number;
     scale: number;
+  };
+}
+
+export interface PhotoAnalysis {
+  persona_detectada: boolean;
+  rostro_visible: boolean;
+  forma_rostro: string;
+  color_ojos: string;
+  colorimetria: string;
+  corte_cabello: string;
+  estilo_vestimenta: string;
+  observaciones: string;
+}
+
+export function parsePhotoAnalysis(value: unknown): PhotoAnalysis | null {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) return null;
+  const analysis = value as Record<string, unknown>;
+  const {
+    persona_detectada,
+    rostro_visible,
+    forma_rostro,
+    color_ojos,
+    colorimetria,
+    corte_cabello,
+    estilo_vestimenta,
+    observaciones,
+  } = analysis;
+  if (
+    typeof persona_detectada !== 'boolean' ||
+    typeof rostro_visible !== 'boolean' ||
+    typeof forma_rostro !== 'string' ||
+    typeof color_ojos !== 'string' ||
+    typeof colorimetria !== 'string' ||
+    typeof corte_cabello !== 'string' ||
+    typeof estilo_vestimenta !== 'string' ||
+    typeof observaciones !== 'string'
+  ) return null;
+  return {
+    persona_detectada,
+    rostro_visible,
+    forma_rostro,
+    color_ojos,
+    colorimetria,
+    corte_cabello,
+    estilo_vestimenta,
+    observaciones,
   };
 }
 
@@ -347,6 +395,8 @@ export const ALTERNATIVE_FRAMES: FrameProduct[] = [
 ];
 
 export const INITIAL_STATE: ConsultationState = {
+  consultationId: null,
+  photoAnalysis: null,
   currentStep: 'step1',
   tipo: 'formula',
   linea: 'femenina',
