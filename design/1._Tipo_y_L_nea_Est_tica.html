@@ -244,64 +244,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="pref-chip inline-flex items-center justify-center px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
             <span class="font-label text-label-md" data-design-text-token="label-md">Deportivo</span>
           </button>
-          <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="pref-chip inline-flex items-center justify-center px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
-            <span class="font-label text-label-md" data-design-text-token="label-md">Llamativo</span>
-          </button>
-        </div>
-      </section>
-
-      <!-- Section 4: Tamaño preferido -->
-      <section class="flex flex-col gap-3">
-        <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Tamaño preferido</h2>
-        <div class="grid grid-cols-3 gap-2.5" data-group="tamano">
-          <button type="button" data-option="grandes" class="size-chip py-2.5 px-3 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
-            <span class="font-label text-label-md" data-design-text-token="label-md">Grandes</span>
-          </button>
-          <button type="button" data-option="medianas" data-selected="true" class="size-chip py-2.5 px-3 rounded-full bg-light-secondary-container text-light-on-secondary-container border-2 border-light-primary transition-colors duration-state-change ease-state-change">
-            <span class="font-label text-label-md" data-design-text-token="label-md">Medianas</span>
-          </button>
-          <button type="button" data-option="pequenas" class="size-chip py-2.5 px-3 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
-            <span class="font-label text-label-md" data-design-text-token="label-md">Pequeñas</span>
-          </button>
-        </div>
-      </section>
-
-      <!-- Section 5: Cabello (largo/volumen y tono) -->
-      <section class="flex flex-col gap-3">
-        <div class="flex items-center justify-between gap-2">
-          <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Cabello</h2>
-          <button type="button" data-option="ajustar-luego" class="hair-later-chip px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-high transition-colors duration-state-change ease-state-change">
-            <span class="font-label text-label-sm" data-design-text-token="label-sm">Ajustar luego</span>
-          </button>
-        </div>
-
-        <div class="flex flex-col gap-2.5">
-          <div class="grid grid-cols-3 gap-2" data-group="cabello-largo">
-            <button type="button" class="hair-len-chip py-2 px-2.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant">
-              <span class="font-label text-label-sm" data-design-text-token="label-sm">Corto</span>
-            </button>
-            <button type="button" class="hair-len-chip py-2 px-2.5 rounded-full bg-light-secondary-container text-light-on-secondary-container border-2 border-light-primary">
-              <span class="font-label text-label-sm" data-design-text-token="label-sm">Medio · Volumen</span>
-            </button>
-            <button type="button" class="hair-len-chip py-2 px-2.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant">
-              <span class="font-label text-label-sm" data-design-text-token="label-sm">Largo</span>
-            </button>
-          </div>
-
-          <div class="flex flex-wrap gap-2" data-group="cabello-tono">
-            <button type="button" class="hair-tone-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container border-2 border-light-primary">
-              <span class="w-3 h-3 rounded-full bg-light-primary border border-light-outline-variant"></span>
-              <span class="font-label text-label-sm" data-design-text-token="label-sm">Castaño cálido</span>
-            </button>
-            <button type="button" class="hair-tone-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant">
-              <span class="w-3 h-3 rounded-full bg-light-on-surface border border-light-outline-variant"></span>
-              <span class="font-label text-label-sm" data-design-text-token="label-sm">Negro</span>
-            </button>
-            <button type="button" class="hair-tone-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant">
-              <span class="w-3 h-3 rounded-full bg-accent border border-light-outline-variant"></span>
-              <span class="font-label text-label-sm" data-design-text-token="label-sm">Rubio / Cobrizo</span>
-            </button>
-          </div>
         </div>
       </section>
     </main>
@@ -335,16 +277,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         } else {
           chip.className = 'pref-chip inline-flex items-center justify-center px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change';
         }
-      });
-    });
-
-    document.querySelectorAll('.size-chip').forEach(chip => {
-      chip.addEventListener('click', () => {
-        const group = chip.closest('[data-group]');
-        group.querySelectorAll('.size-chip').forEach(c => {
-          c.className = 'size-chip py-2.5 px-3 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change';
-        });
-        chip.className = 'size-chip py-2.5 px-3 rounded-full bg-light-secondary-container text-light-on-secondary-container border-2 border-light-primary transition-colors duration-state-change ease-state-change';
       });
     });
   </script>
